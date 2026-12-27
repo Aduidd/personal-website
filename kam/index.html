@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#215640">
+  <title>建筑产能计算器 · 骑士与商人重制版 | KaM 工坊</title>
+  <meta name="description" content="根据骑士与商人重制版的目标产量、装备套数或建筑数，估算生产链所需的建筑、工人、木板和石块。">
+  <link rel="icon" href="crest.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="planner.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <div class="brand"><img src="crest.svg" width="37" height="42" alt="">KaM 工坊</div>
+    <span class="game">骑士与商人 · 重制版</span>
+    <button id="help" data-icon="book">计算说明</button>
+    <button id="share" class="solid" data-icon="share">分享方案</button>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="landscape"></div>
+      <div class="hero-text">
+        <h1>建筑产能计算器</h1>
+        <p>设定生产目标，算出整条生产链所需的建筑、工人和建材。</p>
+      </div>
+    </section>
+    <div class="workspace">
+      <div class="sidebar">
+        <section class="card controls">
+          <div class="heading">
+            <h2 data-icon="target">生产目标</h2>
+            <button id="reset" class="muted" data-icon="reset">重置</button>
+          </div>
+          <div class="seg" id="units" role="group" aria-label="计算方式">
+            <button data-unit="min">每分钟</button>
+            <button data-unit="hour">每小时</button>
+            <button data-unit="building">按建筑数</button>
+          </div>
+          <p id="unitNote" class="note" hidden></p>
+          <div id="goals"></div>
+          <button id="add" data-icon="plus">添加目标</button>
+          <div class="efficiency">
+            <div><label for="eff">生产效率</label><button data-hint="eff" data-icon="info" aria-label="生产效率说明"></button><output id="percent" for="eff">100%</output></div>
+            <input type="range" min="10" max="100" step="1" id="eff" value="100">
+            <div class="scale"><span>10%</span><span>100%</span></div>
+          </div>
+        </section>
+        <section class="card presets">
+          <h2 data-icon="bookmark">快速方案</h2>
+          <div id="presets"></div>
+        </section>
+      </div>
+      <section class="card results" id="results" aria-label="计算结果">
+        <div id="totals" aria-live="polite"></div>
+        <div class="toolbar">
+          <div role="group" aria-label="结果视图" class="tabs">
+            <button data-view="list" data-icon="list" aria-pressed="true">建筑清单</button>
+            <button data-view="flow" data-icon="flow" aria-pressed="false">生产链</button>
+          </div>
+          <button id="export" data-icon="download">导出 CSV</button>
+        </div>
+        <div id="report"></div>
+        <div class="result-foot">
+          <span id="tip"></span><button id="inventory" data-icon="sliders">已有建筑</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>KaM Remake · r16397</span><span>社区工具</span><a href="https://github.com/reyandme/kam_remake/blob/2cafe5536212e6089008e66d38c357acf01e7ddf/src/res/KM_ResWares.pas#L85-L93" rel="noopener" target="_blank" data-icon="external">产速来源</a></footer>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="heading"><h2 id="modalTitle"></h2><button id="close" data-icon="close" aria-label="关闭"></button></div>
+    <div id="body"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请启用 JavaScript 以计算生产目标。</noscript>
+</body>
+</html>
