@@ -7,15 +7,21 @@
   <title>建筑产能计算器 · 骑士与商人重制版 | KaM 工坊</title>
   <meta name="description" content="根据骑士与商人重制版的目标产量、装备套数或建筑数，估算生产链所需的建筑、工人、木板和石块。">
   <link rel="icon" href="crest.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="planner.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <header><div class="wrap top">
     <div class="brand"><img src="crest.svg" width="37" height="42" alt="">KaM 工坊</div>
     <span class="game">骑士与商人 · 重制版</span>
-    <button id="help" data-icon="book">计算说明</button>
+    <nav class="sections" aria-label="网站导航">
+      <a href="" aria-current="page" data-icon="calc">产能计算</a>
+      <a href="guide.html#start" data-icon="book">城镇攻略</a>
+      <a href="guide.html#links" data-icon="globe">相关网站</a>
+    </nav>
+    <button id="help" data-icon="info">计算说明</button>
     <button id="share" class="solid" data-icon="share">分享方案</button>
   </div></header>
   <main class="wrap">

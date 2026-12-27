@@ -263,3 +263,21 @@ article h3:first-child{margin-top:0}
   #presets .art{zoom:.85}
   .choices button{font-size:13px;padding:6px 3px;gap:3px}
 }
+
+.sections{display:flex;align-self:stretch;gap:25px;margin-left:22px;white-space:nowrap}
+.sections a{color:#5d695f;text-decoration:none;border-block:3px solid transparent;font-weight:550}
+.sections a[aria-current],.sections a:hover{color:var(--green);border-bottom-color:var(--green)}
+.sections a[aria-current]{font-weight:700}
+@media(max-width:1080px){
+  .game{display:none}
+  .sections{margin-left:8px;gap:18px}
+}
+@media(max-width:855px){
+  .top{flex-wrap:wrap;height:auto;gap:0 12px;min-height:97px;padding-top:8px}
+  .sections{order:4;width:100%;height:42px;justify-content:space-around;margin:5px 0 0;gap:0}
+  .sections a{font-size:14px;gap:5px}
+}
+@media(max-width:370px){
+  .sections a{font-size:13px}
+  .top{gap:0 8px}
+}

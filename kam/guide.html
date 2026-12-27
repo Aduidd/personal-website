@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#215640">
+  <title>城镇攻略 · 骑士与商人重制版 | KaM 工坊</title>
+  <meta name="description" content="骑士与商人重制版中文攻略。查阅开局顺序、木材与农场配比、居民口粮、农奴和劳工数量、道路布局及简体中文汉化仓库。">
+  <link rel="icon" href="crest.svg">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="planner.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="guide-plans.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <div class="brand"><img src="crest.svg" width="37" height="42" alt="">KaM 工坊</div>
+    <span class="game">骑士与商人 · 重制版</span>
+    <nav class="sections" aria-label="网站导航">
+      <a href="./" data-icon="calc">产能计算</a>
+      <a href="guide.html#start" data-icon="book">城镇攻略</a>
+      <a href="guide.html#links" data-icon="globe">相关网站</a>
+    </nav>
+    <button class="solid" id="copyPage" data-icon="share">分享本页</button>
+  </div></header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="landscape"></div>
+      <div class="hero-text">
+        <h1>城镇建设攻略</h1>
+        <p id="subtitle">从第一座学校到整座城镇，按发展阶段安排生产与运输。</p>
+      </div>
+    </div>
+    <div class="guide-layout">
+      <aside class="card chapters">
+        <h2 data-icon="book">攻略目录</h2>
+        <nav aria-label="攻略目录">
+          <a href="#start" data-art="village">开局顺序</a>
+          <a href="#timber" data-art="log">伐木布局</a>
+          <a href="#grain" data-art="grain">农场配比</a>
+          <a href="#food" data-art="bread">居民饮食</a>
+          <a href="#staff" data-art="staff">农奴与劳工</a>
+          <a href="#roads" data-art="stone">道路规划</a>
+        </nav>
+        <a class="resource-link" href="#links" data-icon="globe">相关网站与汉化</a>
+      </aside>
+      <div class="card guide">
+        <article data-page="start">
+          <h2>开局先建哪几座？</h2>
+          <p class="intro">有初始仓库和少量口粮时，先建 9 座打通木板、石块和面包供应。金币快用完时，优先补采金场、采煤场和炼金室。</p>
+          <div data-examples="start"></div>
+          <h3>按库存安排施工顺序</h3>
+          <ol class="steps">
+            <li><b>学校、餐厅各 1 座</b>先在学校训练紧缺的工种。餐厅选在工人容易到达的位置，门前留出一排空地。</li>
+            <li><b>伐木场 2 座、采石场和锯木屋各 1 座</b>先接通树林和石山。木板紧张时，留够建锯木屋的材料，避免扩建用光库存。</li>
+            <li><b>农场、磨坊、面包房各 1 座</b>小麦成熟要等一段时间，先开田。若起始食物少，附近有鱼就先建渔屋过渡。</li>
+            <li><b>再接通金币和第二条食物链</b>采金场、采煤场向炼金室供货。扩到 3 座农场后，增建养猪场与香肠铺，顺带储备猪皮。</li>
+          </ol>
+          <p class="hint">战役可能限制建筑解锁顺序。这里按普通战役估算，已有仓库无需重建。道路、田地和运输人手另计。</p>
+          <div class="refs"><a href="https://kamremake.wiki.gg/wiki/Tutorial%3A_Strategy_guide">社区开局指南</a><a href="https://kamremake.wiki.gg/wiki/Buildings">建筑与生产</a></div>
+        </article>
+        <article data-page="timber">
+          <h2>一座锯木屋配几座伐木场？</h2>
+          <p class="intro">开局配 2 座能发挥约 90% 的锯木产能。需要稳定满产时补到 3 座，两座锯木屋共用 5 座伐木场。</p>
+          <div data-examples="timber"></div>
+          <h3>把树林留在城外，木板送到城内</h3>
+          <figure class="forest">
+            <div class="tree-line" aria-hidden="true"></div>
+            <div class="forest-plots"><span>左侧林地</span><span>中央林地</span><span>右侧林地</span></div>
+            <div class="mill-row"><span data-art="cutter">伐木场</span><span data-art="cutter">伐木场</span><span data-art="cutter">伐木场</span></div>
+            <div class="road-line"></div>
+            <div class="mill-row"><span data-art="sawmill">锯木屋</span><span class="to" data-icon="arrow"></span><span data-art="woodshop">木制武器铺</span></div>
+            <figcaption>三处伐木点朝不同林地偏移。示意图仅表示相对位置。</figcaption>
+          </figure>
+          <ul>
+            <li>伐木工的搜索半径为 <b>10 格</b>。选中伐木场，按住 <kbd>Shift</kbd> 并右键设置伐木点，最多偏移 5 格。让伐木点朝向城外，减少工人来回穿城。</li>
+            <li>长期供应选「植树和伐木」，清理施工用地时再选「仅伐木」。留出可种树的地面，少铺穿林道路。</li>
+            <li>旧版社区测试中，单座约 11 × 9 格表现较好，地紧时可以试 9 × 8 格、把伐木场放在角落。林地足够时场间隔 1 格也能工作。实际效果随地形和树木密度变化。</li>
+            <li>1 根原木能锯出 2 块木板。锯木屋靠近工地和武器铺，能减少搬运木板的路程。</li>
+          </ul>
+          <div class="refs"><a href="https://knightsandmerchants.net/forum/viewtopic.php?t=2799">林地间距实测</a><a data-code="res/KM_ResUnits.pas#L422-L428">采集范围</a><a data-code="common/KM_Defaults.pas#L306">伐木点偏移</a></div>
+        </article>
+        <article data-page="grain">
+          <h2>面包、香肠和皮革共用几座农场？</h2>
+          <p class="intro">磨坊、面包房、养猪场、制革坊、香肠铺各 1 座，配 3 座农场就能开工。想让三种成品都接近满产，推荐 6 座农场、3 座养猪场。</p>
+          <div data-examples="grain"></div>
+          <h3>一份小麦用在哪条链上？</h3>
+          <div class="recipes">
+            <div><span data-art="grain">1 小麦</span><span data-icon="arrow"></span><span data-art="flour">1 面粉</span><span data-icon="arrow"></span><span data-art="bread">2 面包</span></div>
+            <div><span data-art="grain">4 小麦</span><span data-icon="arrow"></span><div><span data-art="pig">1 生猪</span><span data-art="hide">1 猪皮</span></div><div><span data-icon="arrow"></span><span data-icon="arrow"></span></div><div><span data-art="sausage">3 香肠</span><span data-art="leather">2 皮革</span></div></div>
+          </div>
+          <p>养猪场同时产出生猪和猪皮，按需求较大的一边安排喂料即可。只做口粮时可以先省下制革坊。若加马厩，每匹马还要 4 份小麦。</p>
+          <h3>单座建筑的平均产速</h3>
+          <table><thead><tr><th>建筑</th><th>每分钟投入</th><th>每分钟产出</th></tr></thead>
+            <tbody id="grainRates"></tbody>
+          </table>
+          <p class="hint">一座磨坊只能供出每分钟 1.35 份面粉，面包房满产需要 1.4 份。多建一整座磨坊只能多出 0.1 个面包，开局时可以先省下这笔建材。</p>
+          <div class="refs"><a data-code="res/KM_ResWares.pas#L85-L93">平均产速</a><a data-code="res/KM_ResWares.pas#L295-L302">原料与联产比例</a></div>
+        </article>
+        <article data-page="food">
+          <h2>按平民人数安排口粮</h2>
+          <p class="intro">先做面包，附近有鱼就建渔屋过渡。约 30 人时开始养猪，让餐厅能同时供应面包与香肠。</p>
+          <div data-examples="food"></div>
+          <h3>一顿饭怎么搭配？</h3>
+          <div class="nutrition">
+            <span data-art="bread">面包 <b>40%</b></span><span data-art="sausage">香肠 <b>60%</b></span>
+            <span data-art="fish">鱼 <b>50%</b></span><span data-art="wine">葡萄酒 <b>30%</b></span>
+          </div>
+          <p>平民每次到餐厅最多吃两种不同的食物。面包加香肠能补足整条饱食度。只有面包时，居民需要更频繁地往返餐厅。</p>
+          <ul>
+            <li><b>小麦不足</b>　每份小麦能换 2 个面包。先给磨坊留粮，马厩和养猪场不要同时抢走全部小麦。</li>
+            <li><b>缺第二种食物</b>　鱼能很快端上桌，但鱼群会耗尽。葡萄酒不占小麦，木板宽裕时可用酿酒屋补充。</li>
+            <li><b>餐厅总排队</b>　按每 60～80 名平民一座规划。第二座靠近远端工区，能减少工人走路的时间。</li>
+          </ul>
+          <p class="hint">按经典 AI 的估算，每名平民每 40 分钟需要约一整条饱食度，需求再加 20%。人数包括农奴、劳工和生产工人，未计军队。估算假定食物能及时送到，开局还要靠库存等第一批小麦成熟。</p>
+          <div class="refs"><a href="https://kamremake.wiki.gg/wiki/Inn">餐厅机制</a><a data-code="common/KM_Defaults.pas#L378-L386">食物恢复量</a><a data-code="ai/KM_AIMayorBalance.pas#L883-L898">口粮算法</a><a data-code="ai/newAI/KM_CityPredictor.pas#L478-L482">餐厅规划</a></div>
+        </article>
+        <article data-page="staff">
+          <h2>先补农奴，还是先补劳工？</h2>
+          <p class="intro">开局可先凑到 15 名农奴和 8 名劳工。中期先试 30 名农奴、12 名劳工，再观察工地缺材料还是缺施工人手。数量包括已有人员。</p>
+          <div class="staff-tool">
+            <label>建筑总数<input id="houses" type="number" min="1" max="999" value="19" inputmode="numeric"></label>
+            <label>劳工人数<input id="builders" type="number" min="0" max="999" value="12" inputmode="numeric"></label>
+            <div>参考农奴数<output for="houses builders" id="serfs" aria-live="polite">25 人</output></div>
+          </div>
+          <p class="caption">经典 AI 默认按「建筑总数 ＋ 劳工人数 ÷ 2」估算农奴数。这里取近似整数，建筑数包括已有仓库、餐厅和学校。</p>
+          <h3>普通战役的人手参考</h3>
+          <table><thead><tr><th>阶段</th><th>建筑总数</th><th>农奴</th><th>劳工</th></tr></thead>
+            <tbody>
+              <tr><th>开荒</th><td>5～10</td><td>10～15</td><td>6～8</td></tr>
+              <tr><th>基础经济</th><td>10～20</td><td>15～25</td><td>8～12</td></tr>
+              <tr><th>中期扩张</th><td>20～30</td><td>25～35</td><td>12～15</td></tr>
+              <tr><th>发展军工</th><td>30～40</td><td>35～50</td><td>15～20</td></tr>
+              <tr><th>大型城镇</th><td>40～60</td><td>50～75</td><td>20～25</td></tr>
+            </tbody>
+          </table>
+          <h3>看哪里在等人</h3>
+          <ul>
+            <li>小麦堆满农场、磨坊却没粮，先查路是否连通、物资分配是否合适，再加农奴搬运。</li>
+            <li>材料到齐却无人施工，或铺路、开田积压，补劳工。若劳工站在工地等材料，先查库存和运输。</li>
+            <li>农奴挤在同一个路口时先修支路。大量农奴闲置时，暂停训练，把金币留给生产工人。</li>
+          </ul>
+          <p class="hint">19 座城镇示例共有 16 名生产工人，加上 25 名农奴、12 名劳工，合计 53 名平民。可搭配「居民饮食」里的 60 人方案。</p>
+          <div class="refs"><a data-code="ai/KM_AIMayor.pas#L255-L258">经典 AI 公式</a><a data-code="ai/KM_AISetup.pas#L76-L79">默认参数</a><a href="https://kamremake.wiki.gg/wiki/Serf">农奴职责</a></div>
+        </article>
+        <article data-page="roads">
+          <h2>哪些建筑门前值得加宽？</h2>
+          <p class="intro">先把道路连成环，再给仓库、餐厅和军营门前补一排路。农场与伐木场各用 1 格支路，把空间留给田地和树林。</p>
+          <div class="road-demo">
+            <div class="switches" role="group" aria-label="道路布局对比"><button data-layout="ring" aria-pressed="true">环路分流</button><button data-layout="tree" aria-pressed="false">单路汇集</button></div>
+            <figure class="town" id="town"></figure>
+            <p class="caption" id="roadNote" aria-live="polite"></p>
+          </div>
+          <h3>路宽建议</h3>
+          <table><thead><tr><th>位置</th><th>路宽</th><th>施工建议</th></tr></thead>
+            <tbody>
+              <tr><th>仓库、餐厅、军营</th><td>2～3 格</td><td>先铺两排，最堵的门前再局部加宽。</td></tr>
+              <tr><th>学校、采石场群、锯木屋</th><td>2 格</td><td>优先拓宽新单位和建材共用的路口。</td></tr>
+              <tr><th>炼铁坊、炼金室</th><td>2 格</td><td>煤和矿石从不同方向接入。</td></tr>
+              <tr><th>武器铺、防具铺</th><td>1～2 格</td><td>留一条通往军营的短路。</td></tr>
+              <tr><th>农场、伐木场、渔屋、酿酒屋</th><td>1 格</td><td>支路接主路，多座共用时看路口拥堵情况。</td></tr>
+              <tr><th>磨坊、面包房、养猪场、香肠铺</th><td>1 格</td><td>缩短相邻工序的距离，成品靠近餐厅。</td></tr>
+            </tbody>
+          </table>
+          <p>军营尽量放在城镇边缘，出兵方向留空，让运装备的农奴从另一侧进入。仓库、学校、餐厅的门口尽量错开，避免挤在同一个十字路口。</p>
+          <p class="hint">开局先铺通单格路，预留第二排。道路要有边与边相连的完整通路，只靠斜角相接可能导致工地收不到材料。表中宽度是实战建议，可随地形调整。</p>
+          <div class="refs"><a href="https://www.knightsandmerchants.net/information/kam-remake/comparison">道路连接规则</a><a href="https://www.knightsandmerchants.net/forum/viewtopic.php?p=48262">社区布局经验</a><a data-code="units/actions/KM_UnitActionWalkTo.pas#L125-L131">单位避让</a></div>
+        </article>
+        <article data-page="links">
+          <h2>原版游戏与重制版</h2>
+          <p class="intro">先安装原版《骑士与商人》，再按 KaM Remake 下载页的说明安装重制版。Steam 用户先从客户端启动一次原版，方便安装程序识别。</p>
+          <div class="directory">
+            <a href="https://store.steampowered.com/app/253900/Knights_and_Merchants/" data-art="gold"><span><b>Steam</b>Knights and Merchants 原版商店</span></a>
+            <a href="https://www.gog.com/en/game/knights_and_merchants_the_peasants_rebellion" data-art="scroll"><span><b>GOG</b>Knights and Merchants 原版商店</span></a>
+            <a href="https://www.kamremake.com/" data-art="village"><span><b>KaM Remake 官网</b>重制版项目介绍与开发动态</span></a>
+            <a href="https://www.kamremake.com/download/" data-art="knight"><span><b>重制版下载</b>查看安装要求和可用版本</span></a>
+          </div>
+          <div class="translations">
+            <h3>Aduidd 简体中文汉化</h3>
+            <p>两个 GitHub fork 的完整译文都在 <code>translation/zh-cn</code> 分支。下方链接直达汉化分支，仓库默认的 <code>master</code> 分支保留上游内容。</p>
+            <div class="directory">
+              <a href="https://github.com/Aduidd/kam_remake/tree/translation/zh-cn" data-art="staff"><span><b>游戏界面汉化</b>Aduidd/kam_remake<small>菜单、编辑器、联机和提示</small></span></a>
+              <a href="https://github.com/Aduidd/kam_remake_maps/tree/translation/zh-cn" data-art="scroll"><span><b>地图与战役汉化</b>Aduidd/kam_remake_maps<small>战役、教程、地图文本与介绍</small></span></a>
+            </div>
+            <a href="https://github.com/Aduidd/kam_remake_maps/tree/translation/zh-cn-core">只看地图核心译文分支</a>
+          </div>
+          <h3>GitHub 源码与地图</h3>
+          <div class="directory">
+            <a href="https://github.com/reyandme/kam_remake"><span><b>reyandme/kam_remake</b>重制版引擎、游戏逻辑和资源定义</span></a>
+            <a href="https://github.com/reyandme/kam_remake_maps"><span><b>reyandme/kam_remake_maps</b>上游战役、教程及单人和多人地图</span></a>
+            <a href="https://github.com/Aduidd/personal-website/tree/main/kam"><span><b>KaM 工坊源码</b>本计算器和攻略页面</span></a>
+            <a href="https://github.com/factoriolab/factoriolab"><span><b>FactorioLab</b>本工具的设计参考，面向其他工厂类游戏</span></a>
+          </div>
+          <h3>入门与社区</h3>
+          <div class="directory">
+            <a href="https://www.kamremake.com/faq/"><span><b>安装常见问题</b>原版识别、安装和运行问题</span></a>
+            <a href="https://kamremake.wiki.gg/wiki/Buildings"><span><b>KaM Remake Wiki</b>建筑、工种与生产链</span></a>
+            <a href="https://kamremake.wiki.gg/wiki/Tutorial%3A_Strategy_guide"><span><b>城镇建设指南</b>多人开局、资源布局与军事路线</span></a>
+            <a href="https://www.knightsandmerchants.net/forum/"><span><b>Knights and Merchants 论坛</b>玩家讨论、战术和地图制作</span></a>
+          </div>
+        </article>
+        <nav class="page-turn" aria-label="章节切换"></nav>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><span>KaM Remake · r16397</span><span>社区工具</span><a href="#links">相关网站与汉化</a></footer>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
